@@ -1,0 +1,14 @@
+{
+  "title": "BunnyCraft Together",
+  "tagline": {
+    "en": "Paint, build, and play with a bunny. Two people, one link. No monsters.",
+    "pt": "Pinte, construa e brinque com um coelhinho. Duas pessoas, um link. Sem monstros.",
+    "es": "Pinta, construye y juega con un conejito. Dos personas, un enlace. Sin monstruos.",
+    "fr": "Peins, construis et joue avec un lapin. Deux personnes, un lien. Sans monstres.",
+    "de": "Male, baue und spiel mit einem Häschen. Zwei Personen, ein Link. Ohne Monster."
+  },
+  "cover": "docs/readme/aventura.png",
+  "genre": "voxel-sandbox",
+  "tech": ["TypeScript", "three.js", "Vite"],
+  "order": 3
+}
