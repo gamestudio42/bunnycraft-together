@@ -524,7 +524,40 @@ body {
 
 #hud:not(.hidden) ~ #save-status,
 #hud:not(.hidden) ~ #session-status {
-  right: 58px;
+  top: 86px;
+  right: 16px;
+  left: auto;
+  z-index: 4;
+  max-width: min(220px, 34vw);
+  transform: none;
+  text-align: right;
+  font-size: 12px;
+}
+#hud:not(.hidden) ~ #session-status { top: 108px; }
+#hud:has(#paint-dock.is-open) ~ #save-status,
+#hud:has(#paint-dock.is-open) ~ #session-status,
+#hud:has(#paint-dock.is-open) #objective,
+#hud:has(#paint-dock.is-open) #hint { visibility: hidden; }
+@media (max-height: 520px) {
+  #hud:not(.hidden) ~ #save-status,
+  #hud:not(.hidden) ~ #session-status {
+    top: 66px;
+    right: 12px;
+    max-width: 150px;
+  }
+  #hud:not(.hidden) ~ #session-status { top: 96px; }
+}
+@media (max-width: 430px) and (min-height: 560px) {
+  #hud:not(.hidden) ~ #save-status,
+  #hud:not(.hidden) ~ #session-status {
+    top: auto;
+    right: auto;
+    bottom: 292px;
+    left: 16px;
+    max-width: 150px;
+    text-align: left;
+  }
+  #hud:not(.hidden) ~ #session-status { top: auto; bottom: 336px; }
 }
 
 /* ------------------------------------------------------- Overlay menu */
@@ -533,10 +566,18 @@ body {
   position: absolute;
   inset: 0;
   display: flex;
-  align-items: center;
+  align-items: safe center;
   justify-content: center;
+  overflow-y: auto;
   background: rgba(4, 6, 11, 0.72);
   backdrop-filter: blur(6px);
+}
+
+/* A skip click must not fall through onto JOGAR while the studio film is leaving. */
+body:has(.gs42-abertura) #overlay,
+body:has(.gs42-abertura) #hud,
+body:has(.gs42-abertura) #boot-screen {
+  pointer-events: none;
 }
 
 #overlay.hidden {
@@ -687,7 +728,12 @@ kbd {
 }
 
 /* Large, readable choices for building and family play. */
-#overlay-panel { max-height: 92vh; overflow-y: auto; }
+#overlay-panel {
+  max-height: calc(100vh - 16px);
+  max-height: calc(100svh - 16px);
+  min-height: 0;
+  overflow-y: auto;
+}
 .play-extras { display: flex; flex-wrap: wrap; gap: 10px; margin: 16px 0; }
 .play-extras:empty { display: none; }
 .play-extras button { min-height: 44px; padding: 10px 14px; font: inherit; color: #fff; background: #25394c; border: 2px solid #6e94a5; border-radius: 8px; cursor: pointer; }
@@ -758,7 +804,7 @@ kbd {
 .calm-effects .boss-bar-vulnerable { animation: none; }
 .calm-effects *, .calm-effects *::before, .calm-effects *::after { scroll-behavior: auto !important; }
 @media (max-height: 660px) {
-  #overlay-panel { max-height: 95vh; padding: 18px; }
+  #overlay-panel { max-height: calc(100vh - 12px); max-height: calc(100svh - 12px); padding: 18px; }
   .play-extras .menu-card { min-height: 82px; gap: 4px; }
   .menu-icon { font-size: 26px; }
   #bottom-bar { bottom: 10px; gap: 4px; }
@@ -943,13 +989,13 @@ kbd {
   }
   #carrot-count { min-height: 44px; padding: 6px 10px; font-size: 16px; }
   #paint-dock {
-    top: 8px;
+    top: 88px;
     left: 80px;
     right: 8px;
     bottom: auto;
     width: auto;
-    max-height: calc(100vh - 300px);
-    max-height: calc(100dvh - 300px);
+    max-height: calc(100vh - 88px - 292px);
+    max-height: calc(100svh - 88px - 292px);
     transform: none;
     overflow: auto;
   }
@@ -1001,9 +1047,28 @@ kbd {
     font-size: 16px;
   }
 }
+/* A wide tablet can keep a fine pointer and still show the stick. The tray must stay off that stick. */
+#hud:has(#touch-controls:not(.hidden)) #paint-dock {
+  top: 88px;
+  left: 12px;
+  right: 12px;
+  bottom: auto;
+  width: auto;
+  transform: none;
+  max-height: calc(100vh - 88px - 292px);
+  max-height: calc(100svh - 88px - 292px);
+  overflow: auto;
+}
 @media (max-height: 520px) {
   #paint-toggle, #paint-close { width: 48px; height: 48px; font-size: 22px; }
   #paint-dock { left: 64px; }
+  /* The stick and the carrot/brick buttons own the lower corners. Keep the tray between them. */
+  #hud:has(#touch-controls:not(.hidden)) #paint-dock {
+    top: 64px;
+    left: 148px;
+    right: 188px;
+    max-height: 56px;
+  }
   #paint-sheet { display: flex; flex-direction: row; align-items: center; gap: 6px; padding: 4px; }
   #paint-close { align-self: center; flex: 0 0 48px; }
   #paint-toolbar { display: flex; flex: 0 0 auto; }
@@ -1014,9 +1079,23 @@ kbd {
   #carrot-count { min-height: 44px; }
 }
 
-/* Title screen: one huge play button. Adult tools stay small. */
+/* Title screen: one huge play button. Adult tools stay small. The together card matches that button. */
+#overlay.play-gate #overlay-actions,
+#overlay.play-gate .play-extras {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: min(440px, 100%);
+  margin-inline: auto;
+}
+#overlay.play-gate #overlay-button,
+#overlay.play-gate .play-extras .menu-card,
+#overlay.play-gate .play-extras .menu-quiet {
+  width: 100%;
+  max-width: 100%;
+}
 #overlay.play-gate #overlay-button {
-  min-width: min(92vw, 440px);
+  min-width: 0;
   min-height: 108px;
   font-size: 42px;
   letter-spacing: 2px;
@@ -1024,6 +1103,50 @@ kbd {
 }
 #overlay.play-gate #overlay-text { font-size: 22px; }
 #overlay-panel { touch-action: pan-y; }
+
+/* A short landscape phone has to show JOGAR, Jogar juntos and Para adultos without clipping. */
+@media (max-height: 480px) {
+  #overlay {
+    align-items: flex-start;
+    padding: 56px 10px 8px;
+  }
+  #overlay-panel {
+    max-height: calc(100vh - 64px);
+    max-height: calc(100svh - 64px);
+    padding: 10px 14px;
+  }
+  #overlay.play-gate .title {
+    font-size: 22px;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+  }
+  #overlay.play-gate #overlay-text {
+    font-size: 14px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  #overlay.play-gate #overlay-button {
+    min-height: 52px;
+    font-size: 26px;
+    border-radius: 16px;
+  }
+  #overlay.play-gate .play-extras {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    gap: 8px;
+  }
+  #overlay.play-gate .play-extras .menu-card {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    min-height: 48px;
+    gap: 6px;
+    padding: 6px 12px;
+    font-size: 16px;
+  }
+  #overlay.play-gate .menu-icon { font-size: 22px; }
+  #overlay.play-gate .menu-card small { font-size: 12px; }
+}
 .play-extras .menu-quiet {
   grid-column: 1 / -1;
   box-sizing: border-box;
@@ -1046,21 +1169,28 @@ kbd {
   position: absolute;
   top: 12px;
   left: 88px;
-  right: 12px;
+  right: 64px;
   z-index: 7;
-  display: flex;
-  align-items: flex-start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
   gap: 8px;
-  width: min(920px, calc(100% - 100px));
-  margin-inline: auto;
+  width: auto;
+  min-width: 0;
+  margin: 0;
   pointer-events: auto;
 }
 #play-tips-list {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
 }
+#play-tips-list::-webkit-scrollbar { display: none; }
 .play-tip {
   display: flex;
   align-items: center;
@@ -1094,6 +1224,7 @@ kbd {
   left: auto;
   right: 64px;
   width: auto;
+  grid-template-columns: auto;
 }
 #play-tips.is-folded #play-tips-list,
 #play-tips.is-folded #play-tips-close { display: none; }
@@ -1153,7 +1284,6 @@ kbd {
     right: 68px;
     width: auto;
     margin: 0;
-    max-height: 52px;
     align-items: center;
   }
   #hud:has(#paint-dock.is-open) #play-tips { top: 8px; }
@@ -1175,10 +1305,11 @@ kbd {
   }
   .play-tip {
     flex: 0 0 auto;
+    max-width: 100%;
     min-height: 44px;
-    height: 44px;
+    height: auto;
     padding: 4px 8px;
-    white-space: nowrap;
+    white-space: normal;
   }
   .play-tip-icon { font-size: 20px; }
   #play-tips-fold,
@@ -1193,6 +1324,8 @@ kbd {
     max-width: min(68vw, 280px);
   }
   #hud:not(:has(#play-help:not(:empty))) #hint { top: 96px; }
+  #objective { top: 220px; }
+  #hud:not(:has(#play-help:not(:empty))) #objective { top: 184px; }
 }
 /* Shortcuts sit under the 64px palette instead of beside it. */
 @media (max-width: 900px), (pointer: coarse) {
@@ -1213,8 +1346,17 @@ kbd {
 @media (max-height: 520px) {
   #play-tips { top: 8px; left: 80px; right: 60px; width: auto; margin: 0; }
   #play-tips-list { display: flex; flex: 1; min-width: 0; grid-template-columns: none; overflow-x: auto; }
-  .play-tip { flex: 0 0 auto; min-width: 0; min-height: 44px; height: 44px; align-items: center; justify-content: center; white-space: nowrap; }
+  .play-tip {
+    flex: 0 0 calc((100% - 8px) / 2);
+    max-width: calc((100% - 8px) / 2);
+    min-width: 0;
+    min-height: 44px;
+    height: auto;
+    align-items: center;
+    white-space: normal;
+  }
   #hint { top: 64px; bottom: auto; left: 58%; max-width: min(36vw, 240px); }
+  #objective { top: 128px; max-width: min(42vw, 240px); }
   #play-help, #flight-status { top: 64px; left: 12px; max-width: 22vw; }
   #flight-status { top: 86px; }
 }
