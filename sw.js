@@ -1,6 +1,6 @@
 /* BunnyCraft Together offline shell. A new build changes the cache name. */
-const CACHE = "bunnycraft-b3a2aac810f0";
-const PRECACHE = ["./assets/index-BTQtyM94.css","./assets/index-Cd7BGy1g.js","./assets/mesher.worker-DPfy14T1.js","./favicon.svg","./icons/icon-192.png","./icons/icon-512.png","./index.html","./manifest.webmanifest","./models/hammer-gold.glb","./models/hammer-iron.glb","./models/hammer-wood.glb","./og.jpg","./studio-badge.svg"];
+const CACHE = "bunnycraft-2e4cf236959a";
+const PRECACHE = ["./assets/index-Bi4-Mwxz.js","./assets/index-C5RZ_KRH.css","./assets/mesher.worker-DPfy14T1.js","./favicon.svg","./gs42/vinhetas.css","./gs42/vinhetas.js","./icons/icon-192.png","./icons/icon-512.png","./index.html","./manifest.webmanifest","./midia/gamestudio42-logo.svg","./midia/gamestudio42-logo.webp","./midia/gamestudio42.mp4","./models/hammer-gold.glb","./models/hammer-iron.glb","./models/hammer-wood.glb","./og.jpg","./studio-badge.svg"];
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
